@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <main class="bg-slate-300 grid grid-cols">
+        <section class="p-5 bg-white border m-5 border-slate-300  rounded-lg">
+            <h1 class="text-3xl font-bold text-blue-900 py-2">Inscription à une formation</h1>
+            <label for="nom" class="mon-style-label">Nom</label><br>
+            <input type="text" name="nom" id="nom" class="mon-style-input"><br>
+            <label for="prenom" class="mon-style-label">Prénom</label><br>
+            <input type="text" name="prenom" id="prenom" class="mon-style-input"><br>
+            <label for="email" class="mon-style-label">Email</label><br>
+            <input type="email" name="email" id="email" class="mon-style-input"><br>
+            <label for="formation" class="mon-style-label">Formation</label><br>
+            <select name="formation" id="formation" class="w-100 border rounded-md border-gray-400 focus:outline-2">
+                <option value="">Choisir une formation</option>
+                <option value="html-css">HTML & CSS</option>
+                <option value="tailwind-css">Tailwind et CSS</option>
+                <option value="javascript">Javascript</option>
+            </select>
+            <fieldset class="border px-2 rounded-lg border-gray-400 w-100">
+                <legend class="mon-style-label">Modalité</legend>
+                <input type="radio" name="modalite" id="a-distance" value="a-distance">
+                <label for="modalite" class="text-md font-bold pt-3">A distance</label> <br>
+                <input type="radio" name="modalite" id="en-presentiel" value="en-presentiel">
+                <label for="en-presentiel" class="text-md font-bold pt-3">En présentiel</label>
+            </fieldset>
+            <button type="button" class="text-white font-bold bg-blue-800 rounded-xl flex justify-center w-25 m-3" >S'inscrire</button>
+        </section>
+    </main>
+</body>
+</html>
