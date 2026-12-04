@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TP javascript html</title>
+  <script src="assets/tailwind-browser.js">  </script>
+<script>
+      function init() {
+        let champNom = document.querySelector("[name=nom]") ;
+        let nom = champNom.value;
+        let titre = document.querySelector("h1");
+        console.log("Bonjour "+ nom);
+
+    }
+
+    function afficherMessage() {
+        let champNom = document.querySelector("[name=nom]") ;
+        let nom = champNom.value;
+        let titre = document.querySelector("h1");
+        titre.innerHTML = "Bonjour "+ nom;
+        console.log("Le bouton a été cliqué")
+    }
+</script>
+
+</head>
+
+<body onload="init()">
+
+  <main>
+    <h1 class="text-2xl text-blue-900 p-4">TP 1</h1>
+    Nom
+    <input type="text" name="nom" class="border border-dark" value="Simon">
+    <button onclick="afficherMessage()" class="border bg-blue-800 p-3 text-white rounded-xl">Cliquez pour envoyer</button>
+
+  </main>
+
+</body>
+</html>
