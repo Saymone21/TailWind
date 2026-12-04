@@ -6,12 +6,29 @@
     <title>Document</title>
     <script src="assets/tailwind-browser.js"></script>
     <script>
-        function soumettre(){
+        function soumettre() {
         let bouton = document.querySelector("[type=button]") ;
         bouton.classList.replace("bg-blue-800", "bg-red-800") ;
-        let erreur = document.querySelector("#error")
-        erreur.classList.replace("hidden", "visible");
+   
+        let nom = document.querySelector("[name=nom]").value;
+        let prenom = document.querySelector("[name=prenom]").value;
+        let email = document.querySelector("[name=email]").value;        
+        let formation = document.querySelector("[name=modalite]:checked").value;
+        console.log([nom, prenom, email, formation]);
+        Erreur();
+        setTimeout(masquerErreur, 2000); //exécute la fonction masquerErreur au bout de 2 seconde
         }
+
+        function Erreur() {
+        let erreur = document.querySelector("#error")
+        erreur.classList.remove("hidden");            
+        }
+
+        function masquerErreur() {
+            let erreur = document.querySelector("#error")
+        erreur.classList.add("hidden");
+        }
+
     </script>
 </head>
 <body>
@@ -34,13 +51,13 @@
             <fieldset class="border px-2 rounded-lg border-gray-400 w-100">
                 <legend class="p-2 text-md font-bold text-blue-900">Modalité</legend>
                 <input type="radio" name="modalite" id="a-distance" value="a-distance">
-                <label for="modalite" class="text-md font-bold pt-3">A distance</label> <br>
+                <label for="a-distance" class="text-md font-bold pt-3">A distance</label> <br>
                 <input type="radio" name="modalite" id="en-presentiel" value="en-presentiel">
                 <label for="en-presentiel" class="text-md font-bold pt-3">En présentiel</label>
             </fieldset>
             <button type="button" class="text-white font-bold bg-blue-800 rounded-xl flex justify-center w-25 m-3" onclick="soumettre()" >S'inscrire</button>
             <div id="error" class="bg-red-800 text-white p-4 hidden" >
-                <p>Le serveur est inaccessible, veuillez contacter l’administrateur</p>
+                <p>Le serveur est inaccessible, veuillez contacter l'administrateur</p>
             </div>
         </section>
     </main>

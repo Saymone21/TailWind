@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script>
+        let tabFormations = [
+            {nom : "HTML et CSS",duree: "14h",niveau: "niveau débutant",
+            }, 
+            {nom: "Javascript",duree: "35h",niveau: "niveau intermédiaire",}, 
+            {nom: "Javascript",duree: "35h",niveau: "niveau intermédiaire",}, 
+            {nom:"Sass et SCSS",duree:"14h",niveau: "niveau intermédiaire",},
+        ];
+
+
+        function init() {
+
+            let formationHtmlCss = [
+            {nom : "HTML et CSS",
+            duree: "14h",
+            niveau: "niveau débutant",
+            },
+        ]
+
+        let formationJavascript =[
+            {nom: "Javascript",
+            duree: "35h",
+            niveau: "niveau intermédiaire"   
+            },
+        ]
+
+        let formationTailwindCSS = [
+            {nom:"Talwind CSS",
+             duree:"14h",
+             niveau: "niveau intermédiaire",   
+            },
+        ]
+
+        let formationSassScss = [
+            {nom:"Sass et SCSS",
+            duree:"14h",
+            niveau: "niveau intermédiaire",
+            },
+        ]
+
+            let contenu ="";
+            for (let i=0; i < tabFormations.length; i++){
+
+                let section = ''
+
+
+
+            }
+
+            let formation1 = document.querySelector("#formation1");
+            formation1.innerHTML+='<h2 class="text-xl font-bold">'+formationHtmlCss[0].nom+'</h2> <span class="text-gray-700">7 h</span> <button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
+
+            let formation2 = document.querySelector("#formation2");
+            formation2.innerHTML+='<h2 class="text-xl font-bold">Javascript</h2><span class="text-gray-700">21 h</span><button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
+
+            let formation3 = document.querySelector("#formation3");
+            formation3.innerHTML+='<h2 class="text-xl font-bold">Tailwind CSS</h2><span class="text-gray-700">7 h</span><button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
+        }
+    </script>
+</head>
+<body onload="init()">
+    <main class="bg-slate-100">
+        <section class="p-5 bg-white border m-5 border-slate-300  rounded-lg">
+            <div class="flex flex-col items-center md:flex-row md:justify-between my-5">
+                <h1 class="text-3xl font-bold p-3">Nos formations</h1>
+                <button class="text-white bg-blue-900 rounded-lg p-3 font-bold">Voir le programme</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="border border-gray-500 rounded-xl p-3" id="formation1">
+                </div>
+                <div class="border border-gray-500 rounded-xl p-3" id="formation2">
+                </div>
+                <div class="border border-gray-500 rounded-xl p-3" id="formation3">
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
