@@ -6,16 +6,32 @@
     <title>Document</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
-        let tabFormations = [
+
+    fetch ("https://digicode.cleverapps.io/cards")
+        .then (function(res) {
+            return res.text();            
+        })
+        .then (function(text){
+            
+        }
+    )
+   
+
+
+
+/*         let tabFormations = [
             {nom : "HTML et CSS",duree: "14h",niveau: "niveau débutant",
             }, 
             {nom: "Javascript",duree: "35h",niveau: "niveau intermédiaire",}, 
             {nom: "Javascript",duree: "35h",niveau: "niveau intermédiaire",}, 
             {nom:"Sass et SCSS",duree:"14h",niveau: "niveau intermédiaire",},
         ];
+ */
 
-
-        function init() {
+       async function init() {
+        let reponse = await fetch("")
+        let tabFormations = await reponse.json();
+        console.log(data);
 
             let contenu ="";
             for (let i=0; i < tabFormations.length; i++){
