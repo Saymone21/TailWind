@@ -17,51 +17,14 @@
 
         function init() {
 
-            let formationHtmlCss = [
-            {nom : "HTML et CSS",
-            duree: "14h",
-            niveau: "niveau débutant",
-            },
-        ]
-
-        let formationJavascript =[
-            {nom: "Javascript",
-            duree: "35h",
-            niveau: "niveau intermédiaire"   
-            },
-        ]
-
-        let formationTailwindCSS = [
-            {nom:"Talwind CSS",
-             duree:"14h",
-             niveau: "niveau intermédiaire",   
-            },
-        ]
-
-        let formationSassScss = [
-            {nom:"Sass et SCSS",
-            duree:"14h",
-            niveau: "niveau intermédiaire",
-            },
-        ]
-
             let contenu ="";
             for (let i=0; i < tabFormations.length; i++){
-
-                let section = ''
-
-
-
+                let section = '<div class="border border-gray-500 rounded-xl p-3"><h2 class="text-xl font-bold">'+ tabFormations[i].nom +'</h2> <span class="text-gray-700">'+ tabFormations[i].duree +'</span> <button class="text-center bg-blue-100 rounded-xl px-2 font-bold">'+ tabFormations[i].niveau +'</button></div>';
+                contenu += section;
             }
 
-            let formation1 = document.querySelector("#formation1");
-            formation1.innerHTML+='<h2 class="text-xl font-bold">'+formationHtmlCss[0].nom+'</h2> <span class="text-gray-700">7 h</span> <button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
-
-            let formation2 = document.querySelector("#formation2");
-            formation2.innerHTML+='<h2 class="text-xl font-bold">Javascript</h2><span class="text-gray-700">21 h</span><button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
-
-            let formation3 = document.querySelector("#formation3");
-            formation3.innerHTML+='<h2 class="text-xl font-bold">Tailwind CSS</h2><span class="text-gray-700">7 h</span><button class="text-center bg-blue-100 rounded-xl px-2 font-bold">Débutant</button>';
+            let carteFormation = document.querySelector("#divCarte");
+            carteFormation.innerHTML += contenu;
         }
     </script>
 </head>
@@ -72,13 +35,7 @@
                 <h1 class="text-3xl font-bold p-3">Nos formations</h1>
                 <button class="text-white bg-blue-900 rounded-lg p-3 font-bold">Voir le programme</button>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                <div class="border border-gray-500 rounded-xl p-3" id="formation1">
-                </div>
-                <div class="border border-gray-500 rounded-xl p-3" id="formation2">
-                </div>
-                <div class="border border-gray-500 rounded-xl p-3" id="formation3">
-                </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4" id="divCarte">
             </div>
         </section>
     </main>
