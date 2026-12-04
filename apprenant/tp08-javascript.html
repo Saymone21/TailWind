@@ -9,6 +9,8 @@
         function soumettre(){
         let bouton = document.querySelector("[type=button]") ;
         bouton.classList.replace("bg-blue-800", "bg-red-800") ;
+        let erreur = document.querySelector("#error")
+        erreur.classList.replace("hidden", "visible");
         }
     </script>
 </head>
@@ -37,6 +39,9 @@
                 <label for="en-presentiel" class="text-md font-bold pt-3">En présentiel</label>
             </fieldset>
             <button type="button" class="text-white font-bold bg-blue-800 rounded-xl flex justify-center w-25 m-3" onclick="soumettre()" >S'inscrire</button>
+            <div id="error" class="bg-red-800 text-white p-4 hidden" >
+                <p>Le serveur est inaccessible, veuillez contacter l’administrateur</p>
+            </div>
         </section>
     </main>
 </body>
