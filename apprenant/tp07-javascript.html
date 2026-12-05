@@ -7,18 +7,6 @@
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <script>
 
-    fetch ("https://digicode.cleverapps.io/cards")
-        .then (function(res) {
-            return res.text();            
-        })
-        .then (function(text){
-            
-        }
-    )
-   
-
-
-
 /*         let tabFormations = [
             {nom : "HTML et CSS",duree: "14h",niveau: "niveau débutant",
             }, 
@@ -29,17 +17,19 @@
  */
 
        async function init() {
-        let reponse = await fetch("")
-        let tabFormations = await reponse.json();
-        console.log(data);
+        let reponse = await fetch("https://digicode.cleverapps.io/cards");
 
-            let contenu ="";
+        let tabFormations = await reponse.json();
+        console.log(tabFormations);
+
+        let carteFormation = document.querySelector("#divCarte");
+
+        let contenu ="";
             for (let i=0; i < tabFormations.length; i++){
                 let section = '<div class="border border-gray-500 rounded-xl p-3"><h2 class="text-xl font-bold">'+ tabFormations[i].nom +'</h2> <span class="text-gray-700">'+ tabFormations[i].duree +'</span> <button class="text-center bg-blue-100 rounded-xl px-2 font-bold">'+ tabFormations[i].niveau +'</button></div>';
                 contenu += section;
             }
 
-            let carteFormation = document.querySelector("#divCarte");
             carteFormation.innerHTML += contenu;
         }
     </script>
